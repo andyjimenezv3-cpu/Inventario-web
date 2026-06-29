@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario Completo - Andy</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background: #f4f6f9; color: #333; }
+        h1 { text-align: center; color: #2c3e50; }
+        .controles { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+        button { cursor: pointer; padding: 12px 20px; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; transition: background 0.2s; }
+        .btn-voz { background-color: #28a745; color: white; }
+        .btn-voz:hover { background-color: #218838; }
+        .btn-borrar { background-color: #dc3545; color: white; }
+        .btn-borrar:hover { background-color: #c82333; }
+        .grid-inventario { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .categoria { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .categoria h2 { margin-top: 0; border-bottom: 2px solid #e9ecef; padding-bottom: 10px; color: #495057; font-size: 18px; }
+        .item { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: center; }
+        .item span { font-size: 15px; }
+        input[type="number"] { width: 70px; padding: 6px; text-align: center; border: 1px solid #ced4da; border-radius: 4px; font-size: 15px; }
+        input[type="number"]:focus { border-color: #80bdff; outline: none; }
+    </style>
+</head>
+<body>
+
+    <h1>📋 Control de Inventario</h1>
+    
+    <div class="controles">
+        <button class="btn-voz" onclick="iniciarDictado()">🎤 Dictar Stock por Voz</button>
+        <button class="btn-borrar" onclick="borrarTodo()">🗑️ Borrar Todo el Inventario</button>
+    </div>
+
+    <div class="grid-inventario">
+
+        <!-- CARNES ROJAS Y CERDO -->
+        <div class="categoria">
+            <h2>🥩 Carnes Rojas y Cerdo</h2>
+            <div class="item"><span>Chicharrón:</span> <input type="number" id="chicharron" value="0"></div>
+            <div class="item"><span>Costilla:</span> <input type="number" id="costilla" value="0"></div>
+            <div class="item"><span>Churrascos:</span> <input type="number" id="churrascos" value="0"></div>
+            <div class="item"><span>Punta de solomo:</span> <input type="number" id="punta_de_solomo" value="0"></div>
+            <div class="item"><span>Carne en salsa:</span> <input type="number" id="carne_en_salsa" value="0"></div>
+            <div class="item"><span>Carne desmechada:</span> <input type="number" id="carne_desmechada" value="0"></div>
+            <div class="item"><span>Lomito:</span> <input type="number" id="lomito" value="0"></div>
+            <div class="item"><span>Ribeye (Ribay):</span> <input type="number" id="ribeye" value="0"></div>
+            <div class="item"><span>Tortas:</span> <input type="number" id="tortas" value="0"></div>
+            <div class="item"><span>T-bone:</span> <input type="number" id="t_bone" value="0"></div>
+            <div class="item"><span>Costilla flauta:</span> <input type="number" id="costilla_flauta" value="0"></div>
+            <div class="item"><span>Lomo aguja:</span> <input type="number" id="lomo_aguja" value="0"></div>
+            <div class="item"><span>Chorizo:</span> <input type="number" id="chorizo" value="0"></div>
+            <div class="item"><span>Fajitas de res:</span> <input type="number" id="fajitas_de_res" value="0"></div>
+        </div>
+
+        <!-- PESCADOS Y MARISCOS -->
+        <div class="categoria">
+            <h2>🐟 Pescados y Mariscos</h2>
+            <div class="item"><span>Camarones:</span> <input type="number" id="camarones" value="0"></div>
+            <div class="item"><span>Camarón jumbo:</span> <input type="number" id="camaron_jumbo" value="0"></div>
+            <div class="item"><span>Mariscada:</span> <input type="number" id="mariscada" value="0"></div>
+            <div class="item"><span>Salmón:</span> <input type="number" id="salmon" value="0"></div>
+            <div class="item"><span>Tilapia 5/7:</span> <input type="number" id="tilapia_5_7" value="0"></div>
+            <div class="item"><span>Tilapia 3/5:</span> <input type="number" id="tilapia_3_5" value="0"></div>
+            <div class="item"><span>Tilapia entera:</span> <input type="number" id="tilapia_entera" value="0"></div>
+        </div>
+
+        <!-- AVES Y DERIVADOS -->
+        <div class="categoria">
+            <h2>🍗 Aves y Derivados</h2>
+            <div class="item"><span>Pollo filete:</span> <input type="number" id="pollo_filete" value="0"></div>
+            <div class="item"><span>Pollo desmechado:</span> <input type="number" id="pollo_desmechado" value="0"></div>
+            <div class="item"><span>Pollo fajita:</span> <input type="number" id="pollo_fajita" value="0"></div>
+            <div class="item"><span>Cordon bleu:</span> <input type="number" id="cordon_bleu" value="0"></div>
+            <div class="item"><span>Base arroz con pollo:</span> <input type="number" id="base_arroz_con_pollo" value="0"></div>
+        </div>
+
+        <!-- LÁCTEOS Y CREMAS -->
+        <div class="categoria">
+            <h2>🧀 Lácteos y Cremas</h2>
+            <div class="item"><span>Queso mozzarella:</span> <input type="number" id="queso_mozzarella" value="0"></div>
+            <div class="item"><span>Leche:</span> <input type="number" id="leche" value="0"></div>
+            <div class="item"><span>Natilla:</span> <input type="number" id="natilla" value="0"></div>
+            <div class="item"><span>Crema dulce:</span> <input type="number" id="crema_dulce" value="0"></div>
+            <div class="item"><span>Queso lámina:</span> <input type="number" id="queso_lamina" value="0"></div>
+            <div class="item"><span>Queso crema:</span> <input type="number" id="queso_crema" value="0"></div>
+            <div class="item"><span>Queso blanco:</span> <input type="number" id="queso_blanco" value="0"></div>
+            <div class="item"><span>Helado:</span> <input type="number" id="helado" value="0"></div>
+            <div class="item"><span>Bandejas de huevos:</span> <input type="number" id="bandejas_de_huevos" value="0"></div>
+            <div class="item"><span>Tocineta:</span> <input type="number" id="tocineta" value="0"></div>
+        </div>
+
+        <!-- ACOMPAÑAMIENTOS Y VARIOS -->
+        <div class="categoria">
+            <h2>🥖 Acompañamientos y Varios</h2>
+            <div class="item"><span>Papas:</span> <input type="number" id="papas" value="0"></div>
+            <div class="item"><span>Pan (General):</span> <input type="number" id="pan_general" value="0"></div>
+            <div class="item"><span>Pan de hamburguesa:</span> <input type="number" id="pan_de_hamburguesa" value="0"></div>
+            <div class="item"><span>Tortilla:</span> <input type="number" id="tortilla" value="0"></div>
+            <div class="item"><span>Chifrijo:</span> <input type="number" id="chifrijo" value="0"></div>
+            <div class="item"><span>Sopa Azteca:</span> <input type="number" id="sopa_azteca" value="0"></div>
+            <div class="item"><span>Marley:</span> <input type="number" id="marley" value="0"></div>
+            <div class="item"><span>Frijoles:</span> <input type="number" id="frijoles" value="0"></div>
+            <div class="item"><span>Yuca:</span> <input type="number" id="yuca" value="0"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // Guardado automático al cambiar cualquier número
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input[type="number"]');
+            inputs.forEach(input => {
+                const valorGuardado = localStorage.getItem(input.id);
+                if (valorGuardado !== null) input.value = valorGuardado;
+                
+                input.addEventListener('input', () => {
+                    localStorage.setItem(input.id, input.value);
+                });
+            });
+        });
+
+        // Función manual para borrar todo el stock
+        function borrarTodo() {
+            if (confirm("¿Estás completamente seguro de que querés poner todo el inventario en 0?")) {
+                localStorage.clear();
+                const inputs = document.querySelectorAll('input[type="number"]');
+                inputs.forEach(input => input.value = 0);
+            }
+        }
+
+        // Sistema básico de reconocimiento de voz
+        function iniciarDictado() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Tu navegador no soporta el reconocimiento de voz. Intentá usando Google Chrome.");
+                return;
+            }
+            const reconocimiento = new SpeechRecognition();
+            reconocimiento.lang = 'es-CR'; 
+            reconocimiento.start();
+            
+            reconocimiento.onresult = function(event) {
+                const comando = event.results[0][0].transcript.toLowerCase();
+                alert("Escuché: '" + comando + "'. Próximamente procesaremos esta frase exacta para rellenar los cuadros automáticamente.");
+            }
+        }
+    </script>
+</body>
+</html>
+
